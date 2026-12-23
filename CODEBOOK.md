@@ -72,7 +72,7 @@ For Refined Grains, Sodium, Added Sugars and Saturated Fats, a higher score mean
 | dietaryindex (R package) | 2.1 |
 | irr (R package) | 0.84.1 |
 
-The three input files (sections 1, 2 and 4) are the same files on both platforms; an **iOS** paragraph is added under each of them.
+The three input files (sections 1, 2 and 4) are the same files on both platforms; each section also notes how the iOS harness used it.
 
 ---
 
@@ -208,8 +208,8 @@ the composites built by the SAS driver; their formulas are given in section 8.
 
 **How it was produced.** The Stage 2 harness (`HEI2020Layer2OptionAScoreGenerator`) was given
 `Layer2_OptionA_Input.csv`. It entered each person-day's totals as one food entry and scored it
-with the app's production HEI-2020 scoring code. The harness's own name for this file is
-`Layer2_OptionA_Scores.csv`; the copy here was renamed.
+with the app's production HEI-2020 scoring code. The harness wrote this file as
+`Layer2_OptionA_Scores.csv`; it was renamed for this repository.
 
 **Rounding.**
 - Scores are written with 2 decimal places using the platform's standard number formatting. iOS
@@ -287,8 +287,7 @@ recall. The file was given to the Stage 3 harness (`HEI2020Layer2OptionBPipeline
 4. It passed the totals to the app's production HEI-2020 scoring code.
 
 Food codes not found in the app's FNDDS were skipped. `n_foods_not_found` counts them per
-person-day, and `unmapped_codes` lists them. The harness's own name for this file is
-`Layer2_OptionB_Scores.csv`; the copy here was renamed.
+person-day, and `unmapped_codes` lists them. The harness wrote this file as `Layer2_OptionB_Scores.csv`; it was renamed for this repository.
 
 **Rounding.**
 - Scores are written with 2 decimal places using the platform's standard number formatting. iOS
@@ -532,7 +531,7 @@ repository.
 write no CSV. The Stage 1 results are in Supplementary File S2 of the article.
 
 **(b) The Android and iOS Stage 3 outputs are identical.** The Android Stage 3 output is identical
-to the iOS Stage 3 output for all 7,121 person-days. This was checked for this code book: the two
+to the iOS Stage 3 output for all 7,121 person-days. The two
 files hold the same 7,121 SEQNs in the same order, all 14 score columns agree in every cell
 (maximum absolute difference 0), and the four food-line count columns agree in every row. The
 files differ only in their other columns: the iOS file has `Kcal`, and the Android file has
